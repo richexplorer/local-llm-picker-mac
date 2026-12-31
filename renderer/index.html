@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Local LLM Picker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <p class="kicker">Local LLM Picker · <span id="verified"></span></p>
+      <h1>Which open models fit your machine?</h1>
+      <p class="brief">At 4-bit a model needs about 0.6 GB per billion parameters, plus its context cache and ~1 GB of runtime. On a Mac only ~70–75% of RAM goes to the GPU by default.</p>
+    </header>
+    <form id="picker">
+      <fieldset>
+        <label><input type="radio" name="device" value="mac" checked /> Mac (Apple Silicon)</label>
+        <label><input type="radio" name="device" value="gpu" /> PC with a GPU</label>
+        <label><input type="radio" name="device" value="cpu" /> CPU only</label>
+      </fieldset>
+      <div class="row">
+        <label><span id="mem-label">Unified memory (RAM)</span>
+          <select name="memory"></select></label>
+        <label><span>Use case</span>
+          <select name="useCase">
+            <option value="any">Any</option><option value="chat">Chat and writing</option><option value="coding">Coding</option>
+            <option value="reasoning">Reasoning</option><option value="vision">Images</option><option value="audio">Audio</option><option value="agents">Tool use / agents</option>
+          </select></label>
+        <label><span>Context</span>
+          <select name="context"><option value="4096">4K</option><option value="8192" selected>8K</option><option value="16384">16K</option><option value="32768">32K</option><option value="131072">128K</option></select></label>
+        <label><span>Quantization</span>
+          <select name="quant"><option value="q4" selected>4-bit (Q4_K_M)</option><option value="q8">8-bit (Q8_0)</option><option value="f16">16-bit</option></select></label>
+      </div>
+      <label id="share-field"><span>GPU share of RAM: <output id="share-out">75%</output></span>
+        <input type="range" name="share" min="50" max="95" step="5" value="75" /></label>
+    </form>
+    <p id="summary" class="summary"></p>
+    <ol id="cards" class="cards"></ol>
+    <p><label class="inline"><input type="checkbox" id="show-no" /> Show models that don't fit</label></p>
+    <section class="small">
+      <h2>3 things to check before you rely on this</h2>
+      <ol>
+        <li>Your runtime's real number: llama.cpp, LM Studio, Ollama and MLX add their own buffers, and vision or audio encoders add more.</li>
+        <li>Your context length: the cache grows with every token.</li>
+        <li>Quality for your task: fitting in memory says nothing about quality. Test the model on your own prompts.</li>
+      </ol>
+      <p>Method, sources and FAQ: <a href="https://www.shubhamnigam.com/tools/local-llm-picker" target="_blank">shubhamnigam.com/tools/local-llm-picker</a>. Built and maintained by <a href="https://www.shubhamnigam.com" target="_blank">Shubham Nigam</a>. MIT licensed. Works offline; nothing leaves your Mac.</p>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

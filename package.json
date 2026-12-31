@@ -1,0 +1,24 @@
+{
+  "name": "local-llm-picker-mac",
+  "productName": "Local LLM Picker",
+  "version": "1.0.0",
+  "description": "Offline Mac app: pick your RAM and use case, see which small open-weight LLMs fit, with memory estimates. Same data as shubhamnigam.com/tools/local-llm-picker.",
+  "type": "module",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "sync": "node scripts/sync-from-site.mjs ../shubhamnigam-fe",
+    "package": "npx --yes @electron/packager . \"Local LLM Picker\" --platform=darwin --arch=arm64,x64 --out=dist --overwrite --ignore=^/test --ignore=^/scripts"
+  },
+  "author": "Shubham Nigam (https://www.shubhamnigam.com)",
+  "license": "MIT",
+  "homepage": "https://www.shubhamnigam.com/tools/local-llm-picker",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/richexplorer/local-llm-picker-mac.git"
+  },
+  "devDependencies": {
+    "electron": "^45.8.3"
+  }
+}
